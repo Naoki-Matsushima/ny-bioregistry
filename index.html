@@ -916,8 +916,8 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;border-top:1px solid 
   const ROLE_HELP = {Grower:'supplies the raw input: trees to sawmills, or feedstock to fuel plants', Producer:'turns that input into the product: sawmills, panel makers, fuel plants', Consumer:'buys or uses the product: builders, fuel sellers, airports', Enabler:'research or public program'};
   const PAGE = 40;
   const st = {q:'', products:new Set(), roles:new Set(), type:'', county:'', match:'all', source:'', shown:PAGE, open:new Set()};
-  try { const s = JSON.parse(localStorage.getItem('nybr-filters')||'null'); if (s) { st.products = new Set(s.p||[]); st.roles = new Set(s.r||[]); st.match = s.m||'all'; } } catch(e) {}
-  const save = () => { try { localStorage.setItem('nybr-filters', JSON.stringify({p:[...st.products], r:[...st.roles], m:st.match})); } catch(e) {} };
+  // Every visit opens with nothing selected. Filters are not remembered between visits; clear any saved by older versions.
+  try { localStorage.removeItem('nybr-filters'); } catch(e) {}
   const $ = id => document.getElementById(id);
   const el = (tag, attrs, ...kids) => { const n = document.createElement(tag); for (const [k,v] of Object.entries(attrs||{})) { if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v; else n.setAttribute(k, v); } for (const c of kids) if (c != null) n.append(c); return n; };
   const fmt = n => n.toLocaleString('en-US');
@@ -956,7 +956,7 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;border-top:1px solid 
       const b = el('button',{type:'button', class:'chip', 'aria-pressed': String(set.has(v)), title: key === 'r' ? v + ': ' + ROLE_HELP[v] : v});
       if (colorOf) { const d = el('span',{class:'dot'}); d.style.background = colorOf(v); b.append(d); }
       b.append(v, el('span',{class:'n', text: fmt(n)}));
-      b.onclick = () => { set.has(v) ? set.delete(v) : set.add(v); st.shown = PAGE; save(); render(); };
+      b.onclick = () => { set.has(v) ? set.delete(v) : set.add(v); st.shown = PAGE; render(); };
       host.append(b);
     }
   }
@@ -1008,7 +1008,7 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;border-top:1px solid 
     fillSelect($('f-type'), topts, st.type, 'All types'); fillSelect($('m-type'), topts, st.type, 'All types');
     const other = [st.q ? 'search “' + st.q + '”' : '', st.county ? st.county + ' County' : '', st.match === 'direct' ? 'Direct entries only' : '', st.source ? SRC_SHORT[st.source] : ''].filter(Boolean);
     const mo = $('m-other'); mo.hidden = !other.length;
-    if (other.length) { const c = el('button',{type:'button', class:'linkbtn'}, 'Clear these'); c.onclick = () => { st.q=''; $('q').value=''; st.county=''; st.match='all'; st.source=''; save(); render(); }; mo.replaceChildren(el('span',{text:'Also filtered by ' + other.join(', ') + ' (set on the Stakeholders tab).'}), c); }
+    if (other.length) { const c = el('button',{type:'button', class:'linkbtn'}, 'Clear these'); c.onclick = () => { st.q=''; $('q').value=''; st.county=''; st.match='all'; st.source=''; render(); }; mo.replaceChildren(el('span',{text:'Also filtered by ' + other.join(', ') + ' (set on the Stakeholders tab).'}), c); }
     const cbase = E.filter(e => passes(e,'k')); const cc = {};
     cbase.forEach(e => { if (e.k) cc[e.k] = (cc[e.k]||0) + 1; });
     fillSelect($('f-county'), Object.keys(cc).sort().map(k => [k, k + ' (' + cc[k] + ')']), st.county, 'All counties');
@@ -1161,11 +1161,11 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;border-top:1px solid 
   $('q').addEventListener('input', ev => { st.q = ev.target.value.trim().toLowerCase(); st.shown = PAGE; render(); });
   $('f-county').addEventListener('change', ev => { st.county = ev.target.value; st.shown = PAGE; render(); });
   ['f-type','m-type'].forEach(id => $(id).addEventListener('change', ev => { st.type = ev.target.value; st.shown = PAGE; render(); }));
-  $('m-clear').onclick = () => { st.products.clear(); st.roles.clear(); st.type = ''; st.shown = PAGE; save(); render(); };
+  $('m-clear').onclick = () => { st.products.clear(); st.roles.clear(); st.type = ''; st.shown = PAGE; render(); };
   $('f-source').addEventListener('change', ev => { st.source = ev.target.value; st.shown = PAGE; render(); });
-  [...$('f-match').children].forEach(b => b.onclick = () => { st.match = b.dataset.v; st.shown = PAGE; save(); render(); });
+  [...$('f-match').children].forEach(b => b.onclick = () => { st.match = b.dataset.v; st.shown = PAGE; render(); });
   $('more').onclick = () => { st.shown += PAGE; render(false); };
-  $('reset').onclick = () => { st.q=''; $('q').value=''; st.products.clear(); st.roles.clear(); st.type=''; st.county=''; st.match='all'; st.source=''; st.shown=PAGE; save(); render(); };
+  $('reset').onclick = () => { st.q=''; $('q').value=''; st.products.clear(); st.roles.clear(); st.type=''; st.county=''; st.match='all'; st.source=''; st.shown=PAGE; render(); };
 
   // Databases view
   const used = {}; E.forEach(e => e.s.forEach(s => used[s.src] = (used[s.src]||0) + 1));
