@@ -2,26 +2,24 @@
 
 A research prototype from the Dynamic Sustainability Lab (DSL), Syracuse University. It lists growers, producers and consumers of sustainable aviation fuel, mass timber, bioplastics and biofuels in New York, merged from public databases. Every entry links back to the source record it came from.
 
-**Open the registry:** see the website link in this repository's About box, or open `index.html` in any web browser.
+**Open the registry:** https://naoki-matsushima.github.io/ny-bioregistry/
+
+The registry refreshes itself about once a month from the public databases (first automatic refresh 2026-12-03).
 
 ## What is on the page
 
 - **Map** (opens first): stakeholders per county; zoom in or click a county bubble to see each stakeholder
 - **Stakeholders**: searchable list with filters and the source records behind each entry
-- **Databases**: the 15 public databases reviewed and which ones are merged
+- **Databases**: the 15 public databases reviewed, which ones are merged, and when each was last pulled
 - **How it works**: method, evidence levels and known gaps
 
 Link to a tab directly by adding `#map`, `#stakeholders`, `#databases` or `#method` to the address.
 
 ## Data
 
-599 stakeholders built from 649 records in six public databases (DOE Alternative Fueling Station Locator, EPA ECHO, USAspending.gov, FAA enplanements, NYS wood products directory, USDA BioPreferred), with county boundaries from the U.S. Census Bureau. 152 further records were screened out, each with its reason. Data retrieved 2026-10-26.
+594 stakeholders built from 643 records in six public databases (DOE Alternative Fueling Station Locator, EPA ECHO, USAspending.gov, FAA enplanements, NYS wood products directory, USDA BioPreferred), with county boundaries from the U.S. Census Bureau. 152 further records were screened out, each with its reason. Last update 2026-12-03; the Databases tab shows when each source was pulled. USDA BioPreferred has no API, so its company list is exported by hand (last export 2026-10-26).
 
-Entries marked **Inferred** were assigned by a rule or an AI first pass; check the original record before relying on them. Public data only; no personal contact details.
-
-**Last updated 2026-12-03: role rules for wood businesses corrected.** Mass timber growers are now loggers and log sellers that supply sawmills; sawmills and panel makers are producers; firms that sell wood structures or construction materials are consumers. Wood businesses are no longer tagged as sustainable aviation fuel (SAF) feedstock, so the 109 SAF "growers" in the earlier build are gone. SAF has 1 producer and 18 consumers (commercial airports).
-
-**Also 2026-12-03: wood businesses checked against their websites.** Every wood directory firm the name rule had placed as a sawmill (82), plus 23 mills from the DSL NYS Mass Timber Supply Guide that it missed, was looked up on its own website and other public records. Lumber yards, dealers and remanufacturers moved from producer to consumer; firms that also log or sell logs gained the grower role; closed firms and pallet or furniture makers were dropped; and missed mills were added, including New York's glulam maker, Unadilla Laminated Products. Each check is quoted in the entry's evidence. Mass timber now has 24 growers, 85 producers and 278 consumers.
+Entries marked **Inferred** were assigned by a rule or an AI first pass; check the original record before relying on them. Wood business roles come from business-name rules, except for firms checked against their own websites and other public records (first done 2026-12-03; each check is quoted in the entry's evidence). Public data only; no personal contact details.
 
 ## Technical notes
 
